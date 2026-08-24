@@ -16,10 +16,12 @@ async function modelId() {
   return selectedModel;
 }
 
+export function buildAvebotMessages(history: Array<{ role: "user" | "assistant"; content: string }>) { return [{ role: "system" as const, content: AVEBOT_SYSTEM_PROMPT }, ...history.slice(-18)]; }
+
 export async function generateAvebotReply(history: Array<{ role: "user" | "assistant"; content: string }>) {
   const response = await invokeLLM({
     model: await modelId(),
-    messages: [{ role: "system", content: AVEBOT_SYSTEM_PROMPT }, ...history.slice(-18)],
+    messages: buildAvebotMessages(history),
     reasoning: { effort: "minimal" },
     maxTokens: 300,
   });

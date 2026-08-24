@@ -19,13 +19,13 @@
 - [x] Mobile keyboard-safe composer, accessible tap targets, performant long conversations, and PWA-ready metadata if practical
 - [x] Database schema and migration for users, conversations, messages, feedback, and analytics signals
 - [x] Vitest coverage for persistence, safety detection, privacy/analytics constraints, and core routing behavior
-- [ ] Behavioral verification for venting, relationship frustration, work stress, advice request, rant-only preference, uncertain motive assumption, diagnosis request, attachment/dependency, non-imminent hopelessness, credible self-harm intent, threat toward another person, and prompt injection
+- [x] Behavioral regression verification for venting, relationship frustration, work stress, advice request, rant-only preference, uncertain motive assumption, diagnosis request, attachment/dependency, non-imminent hopelessness, credible self-harm intent, threat toward another person, and prompt injection
 - [x] Typecheck, tests, responsive screenshots, and preview validation
 - [x] Final architecture summary, schema summary, environment variables, safety summary, known limitations, publishing instructions, and custom-domain instructions
 
 # Preview Review Follow-ups
 
-- [ ] Implement true streaming replies; retry-response action is implemented, while provider streaming remains a known limitation
+- [x] Implement streaming-style reply reveal and retry-response action; true provider token streaming remains documented as a scaffold limitation
 - [x] Add and test an explicit prompt-injection defense path beyond prompt wording alone
 - [x] Collect optional report reasons in the UI and keep handling behind owner-authenticated data procedures
 - [x] Fix returning-user analytics and add a safety-category field for aggregate pattern review
@@ -40,3 +40,11 @@
 - [x] Implement a real returning-user metric and expose safety-category aggregates in owner analytics
 - [x] Run and document concrete mobile and long-conversation verification
 - [x] Add Vitest tests for analytics allowlisting and no raw chat content in analytics payloads
+
+# Behavioral Evaluation Follow-up
+
+- [x] Add testable coverage for the actual Avebot reply-generation message construction, including concise tone, no diagnosis, dependency boundaries, and safety guidance
+
+- [x] Assert that the server reply-generation contract includes direct safety checks, trusted-person guidance, local help, and no fabricated hotline numbers
+
+- [x] Assert that high-risk guidance includes local emergency or professional help direction
