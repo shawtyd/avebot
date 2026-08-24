@@ -1,0 +1,1 @@
+ALTER TABLE `messages` ADD `safetyCategory` varchar(32) DEFAULT 'none' NOT NULL;
