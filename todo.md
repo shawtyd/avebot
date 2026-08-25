@@ -48,3 +48,14 @@
 - [x] Assert that the server reply-generation contract includes direct safety checks, trusted-person guidance, local help, and no fabricated hotline numbers
 
 - [x] Assert that high-risk guidance includes local emergency or professional help direction
+
+# Latest Visual Edit Verification
+
+- [x] Verify greeting, Avebot casing, hero badge copy, hero headline copy, and 60px hero typography at desktop and mobile widths
+- [x] Run final typecheck and tests after the visual edits
+- [x] Save a new checkpoint for the verified visual edits
+
+# Desktop Visual Verification Follow-up
+
+- [x] Verify the latest hero copy, casing, and 60px headline at desktop width
+- [x] Confirm the visual-edit checkpoint after desktop verification
