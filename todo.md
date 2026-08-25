@@ -59,3 +59,25 @@
 
 - [x] Verify the latest hero copy, casing, and 60px headline at desktop width
 - [x] Confirm the visual-edit checkpoint after desktop verification
+
+# Chat Heading Edit Verification
+
+- [x] Manually change the chat heading from the signed-in display name to "Anong nasa isip mo, beshy?"
+- [x] Verify the updated heading in the chat view and run typecheck/tests
+- [x] Save a new checkpoint for the verified heading edit
+
+# API Mutation Failure
+
+- [x] Harden and verify the conversation-create/send mutation flow after the reported Failed to fetch error
+
+# Final Evidence and Mutation Hardening
+
+- [x] Add a direct chat-view preview path and capture the updated "Anong nasa isip mo, beshy?" heading
+- [x] Add durable error handling around conversation creation so Failed to fetch becomes a recoverable UI state
+- [x] Re-verify both conversation creation and message send behavior after the fix
+- [x] Save a successful checkpoint after the completed verification
+
+# Final Mutation Entry-Point Hardening
+
+- [x] Add recoverable error handling to begin() and newChat() conversation creation paths
+- [x] Save a successful checkpoint after all mutation entry points are verified

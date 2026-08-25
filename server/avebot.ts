@@ -26,8 +26,9 @@ export async function generateAvebotReply(history: Array<{ role: "user" | "assis
     maxTokens: 300,
   });
   const content = response.choices?.[0]?.message?.content;
-  if (typeof content !== "string" || !content.trim()) throw new Error("Avebot could not generate a reply");
-  return content.trim();
+  const text = typeof content === "string" ? content : Array.isArray(content) ? content.filter((part): part is { type: "text"; text: string } => part.type === "text" && typeof part.text === "string").map(part => part.text).join(" ") : "";
+  if (!text.trim()) throw new Error("Avebot could not generate a reply");
+  return text.trim();
 }
 
 export const privatePromptSentinel = "[private prompt protected]";
