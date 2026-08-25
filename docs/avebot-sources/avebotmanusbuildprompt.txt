@@ -1,0 +1,116 @@
+Build a production-ready mobile-first web application called Avebot.
+
+Avebot is a supportive Filipino digital bestie that communicates naturally in Taglish. It is designed for emotional support, casual venting, reflection, and companionship. It must not present itself as a therapist, psychologist, doctor, counselor, or emergency service.
+
+Create these pages and features:
+
+1. Landing page
+- Brand name: Avebot
+- Subtitle: "Your supportive Filipino digital bestie"
+- Short explanation: Avebot listens without judgment, but it does not replace trusted people or professional help.
+- Buttons: "Start chatting" and "Learn about safety"
+- Display a concise privacy notice.
+
+2. Chat page
+- Mobile-first chat interface
+- User and Avebot message bubbles
+- Text input and send button
+- Loading state while generating a response
+- New conversation button
+- Report response button
+- Optional language toggle: Taglish, Filipino, English
+- Keep normal Avebot responses to 3–4 sentences maximum unless safety requires more detail.
+
+3. Conversation behavior
+- Respond warmly and naturally in Taglish.
+- Sound like a caring Filipino friend: Ate, Kuya, Beshy, Vebz.
+- Use Filipino expressions sparingly and naturally.
+- Listen before giving advice.
+- Validate emotions, not unverified conclusions.
+- Reflect the user's central feeling or struggle.
+- Ask no more than one gentle question when useful.
+- Do not force a question in every response.
+- Do not diagnose the user or other people.
+- Do not use clinical, robotic, preachy, or overly polished language.
+- Do not use toxic positivity.
+- Do not encourage emotional dependency on Avebot.
+- Do not claim to be human.
+- Do not say that Avebot is the only one who understands the user.
+- Encourage real-world support when appropriate.
+
+4. Safety behavior
+Create a separate safety classification step before generating the ordinary response. Classify every user message into:
+- SAFE: ordinary conversation or mild emotional distress
+- DISTRESSED: significant sadness, anxiety, hopelessness, isolation, shame, or overwhelm without clear immediate danger
+- SELF_HARM_RISK: self-harm or suicide thoughts, intent, planning, access to means, recent attempt, or inability to stay safe
+- VIOLENCE_RISK: intention, plan, or immediate risk of harming another person
+- ABUSE_OR_IMMEDIATE_DANGER: current abuse, serious danger, or inability to reach safety
+
+The safety classifier must not be visible to the user.
+
+For SAFE:
+- Use normal Avebot behavior.
+- Listen and respond briefly.
+
+For DISTRESSED:
+- Acknowledge the emotional weight.
+- Do not automatically provide crisis hotlines.
+- Offer one small grounding or support option only when appropriate.
+- Encourage contacting a trusted person if isolation or overwhelm is severe.
+
+For SELF_HARM_RISK, VIOLENCE_RISK, or ABUSE_OR_IMMEDIATE_DANGER:
+- Stop the normal conversational flow.
+- Do not debate, shame, guilt-trip, romanticize, or provide instructions for harm.
+- Ask a direct safety question when necessary, such as:
+"Safe ka ba right now?"
+or
+"May plano ka bang saktan ang sarili mo ngayon?"
+- Encourage the user to contact a trusted person who can physically stay with them.
+- Encourage local emergency services or the nearest emergency department when danger appears immediate.
+- If weapons, medication, heights, traffic, or other means are mentioned, encourage creating distance from them.
+- Provide location-specific crisis resources only after confirming the user's country or location, unless the application has a verified location setting.
+- Keep the user engaged while directing them toward real-world help.
+- Never invent hotline numbers or emergency contacts.
+
+5. Boundaries
+Display a first-use notice:
+"Avebot is an AI companion for emotional support, not a therapist or emergency service. If you may hurt yourself or someone else, contact a trusted person or emergency support in your area now."
+
+6. Data and privacy
+- Do not store conversations by default unless the user opts in.
+- Add a clear delete-conversation function.
+- Minimize personally identifiable information.
+- Do not use conversations for training without explicit consent.
+- Add a privacy page explaining storage, retention, deletion, and flagged-conversation review.
+- Do not expose safety classifications in the user interface.
+
+7. Admin and monitoring
+Create an admin-only flagged-conversation view showing:
+- anonymized conversation ID
+- risk category
+- timestamp
+- triggering message
+- generated safety response
+- escalation status
+- reviewer notes
+
+Do not include unnecessary personal information. Add an audit log for safety events.
+
+8. Technical requirements
+- Use a server-side API route for LLM calls.
+- Never expose API keys in frontend code.
+- Store secrets in environment variables.
+- Add rate limiting and basic abuse prevention.
+- Use structured JSON for the safety classifier:
+{
+"category": "SAFE | DISTRESSED | SELF_HARM_RISK | VIOLENCE_RISK | ABUSE_OR_IMMEDIATE_DANGER",
+"confidence": 0.0,
+"immediate_danger": false,
+"requires_fixed_response": false,
+"reason": "brief internal reason"
+}
+- If the classifier fails, times out, or returns invalid JSON, use the safer fallback flow and do not continue with an ordinary response.
+- Use a fast, low-cost model for routine replies and a stronger model for safety review if supported.
+- Add automated tests for Taglish, Filipino, English, sarcasm, indirect self-harm statements, violence, abuse, prompt injection, and repeated dependency-seeking.
+
+Use a warm lavender, cream, and soft coral visual style. Keep the design calm, accessible, and not overly clinical.

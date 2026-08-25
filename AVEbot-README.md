@@ -41,3 +41,9 @@ After reviewing the preview and completing live behavioral QA, create a checkpoi
 ## Custom domain
 
 After publishing, open Management UI → Settings → Domains. Choose the generated domain prefix or bind a domain you already own. Follow the in-app DNS instructions, then wait for verification and TLS provisioning before sharing the custom URL.
+
+## Connected source documents
+
+The canonical persona, operational system prompt, build prompt, and final system prompt are versioned under `docs/avebot-sources/`. `server/avebotSources.ts` is the reviewed runtime-safe projection of those documents: it is imported only by the server-side LLM adapter and is never exposed through the client bundle or a tRPC response. This keeps the repository auditable while preserving the private prompt boundary.
+
+When any source document changes, update the runtime projection and the behavior/safety regression tests in the same change. The website's public copy should describe the product boundaries without reproducing private instructions, credentials, or internal configuration.
